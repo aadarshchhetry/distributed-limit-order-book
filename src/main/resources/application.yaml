@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: demo
+
+
+  threads:
+    virtual:
+      enabled: true  # Enables Virtual Threads for the whole app
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: shipping-service-group
+      auto-offset-reset: earliest # Start from the beginning if no offset exists
+    listener:
+      concurrency: 3 # Match this to your Topic Partitions for max speed
+    producer:
+      bootstrap-servers: localhost:9092
+      properties:
+        security.protocol: SASL_PLAINTEXT
+        sasl.mechanism: PLAIN
+        sasl.jaas.config: "org.apache.kafka.common.security.plain.PlainLoginModule required username='adarsh' password='master-password';"
+
+server:
+  port: 8081
+
+#logging:
+#  kafka: DEBUG
+#  springframework: DEBUG
+
